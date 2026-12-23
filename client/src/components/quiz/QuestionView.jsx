@@ -1,21 +1,29 @@
 import { useState } from 'react';
-import { SHAPES } from '../../lib/quizMeta.js';
 import CodeBlock from './CodeBlock.jsx';
+
+function shuffle(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
 
 function Choice({ question, locked, reveal, onAnswer }) {
   const [picked, setPicked] = useState(null);
+  const [order] = useState(() => shuffle(question.options.map((_, i) => i)));
   const correctIndex = reveal?.answer.index;
 
   return (
     <div className="qz-options">
-      {question.options.map((option, i) => {
+      {order.map((i, position) => {
         let state = '';
         if (reveal) state = i === correctIndex ? ' correct' : i === picked ? ' wrong' : ' dim';
         else if (picked !== null && picked !== i) state = ' dim';
         return (
           <button
             key={i}
-            data-i={i % 4}
+            data-i={position % 4}
             className={`qz-opt${state}`}
             disabled={locked || picked !== null}
             onClick={() => {
@@ -23,8 +31,7 @@ function Choice({ question, locked, reveal, onAnswer }) {
               onAnswer(i);
             }}
           >
-            <span className="shape">{SHAPES[i % 4]}</span>
-            {option}
+            {question.options[i]}
           </button>
         );
       })}

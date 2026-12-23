@@ -59,6 +59,9 @@ export default function Sidebar({
         <>
           <h3>Problem</h3>
           <p className="statement">{problem.description}</p>
+          {problem.inputFormat && (<><strong>Input</strong><p className="muted">{problem.inputFormat}</p></>)}
+          {problem.outputFormat && (<><strong>Output</strong><p className="muted">{problem.outputFormat}</p></>)}
+          {problem.constraints && (<><strong>Constraints</strong><pre>{problem.constraints}</pre></>)}
           <strong>Sample Input</strong>
           <pre>{problem.sampleInput}</pre>
           <strong>Sample Output</strong>

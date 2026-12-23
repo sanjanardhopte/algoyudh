@@ -7,6 +7,10 @@ export function publicProblem(problem) {
     description: problem.description,
     sampleInput: problem.sampleInput,
     sampleOutput: problem.sampleOutput,
+    topic: problem.topic ?? '',
+    inputFormat: problem.inputFormat ?? '',
+    outputFormat: problem.outputFormat ?? '',
+    constraints: problem.constraints ?? '',
     samples: problem.testCases
       .filter((t) => !t.isHidden)
       .map((t) => ({ input: t.input, expected: t.expectedOutput }))

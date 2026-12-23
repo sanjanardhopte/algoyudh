@@ -7,6 +7,7 @@ import { AVATARS } from '../config.js';
 import { hashPassword, verifyPassword } from '../auth/password.js';
 import { clearCookie, endSession, rotateSession, signAccess, startSession } from '../auth/tokens.js';
 import { requireAuth } from '../auth/middleware.js';
+import { verifyCaptcha } from '../auth/captcha.js';
 
 const router = Router();
 const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30 });
@@ -20,7 +21,8 @@ const registerSchema = z.strictObject({
     .toLowerCase()
     .max(120)
     .refine((v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'Enter a valid email'),
-  password: z.string().min(8, 'Password must be at least 8 characters').max(128)
+    password: z.string().min(8, 'Password must be at least 8 characters').max(128),
+    captcha: z.string().max(2048).optional()
 });
 const loginSchema = z.strictObject({
   identifier: z.string().trim().min(1).max(120),
@@ -45,7 +47,10 @@ const issue = async (req, res, user, status = 200) => {
 router.post('/register', registerLimiter, async (req, res) => {
   const parsed = registerSchema.safeParse(req.body ?? {});
   if (!parsed.success) return res.status(400).json({ error: parsed.error.issues[0].message });
-  const { username, email, password } = parsed.data;
+  const { username, email, password, captcha } = parsed.data;
+  if (!(await verifyCaptcha(captcha, req.ip))) {
+    return res.status(400).json({ error: 'Captcha check failed. Please try again.' });
+  }
 
   try {
     const user = await User.create({
@@ -69,11 +74,24 @@ router.post('/login', loginLimiter, async (req, res) => {
   const { identifier, password } = parsed.data;
 
   const lookup = identifier.toLowerCase();
-  const user = await User.findOne({ $or: [{ usernameLower: lookup }, { email: lookup }] });
+   const user = await User.findOne({ $or: [{ usernameLower: lookup }, { email: lookup }] });
+  if (user?.lockedUntil && user.lockedUntil > new Date()) {
+    return res.status(429).json({ error: 'Too many failed attempts. Try again in a few minutes.' });
+  }
   const ok = user ? await verifyPassword(password, user.passwordHash) : (await hashPassword(password), false);
-  if (!ok) return res.status(401).json({ error: 'Wrong username, email or password' });
-
+  if (!ok) {
+    if (user) {
+      const lock = user.failedLogins + 1 >= 8;
+      await User.updateOne(
+        { _id: user._id },
+        lock ? { $set: { failedLogins: 0, lockedUntil: new Date(Date.now() + 15 * 60 * 1000) } } : { $inc: { failedLogins: 1 } }
+      );
+    }
+    return res.status(401).json({ error: 'Wrong username, email or password' });
+  }
   user.lastLoginAt = new Date();
+  user.failedLogins = 0;
+  user.lockedUntil = null;
   await user.save();
   await issue(req, res, user);
 });

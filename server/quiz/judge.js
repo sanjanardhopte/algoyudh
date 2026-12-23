@@ -1,6 +1,7 @@
 const normalize = (text) => text.trim().replace(/\s+/g, ' ');
 
-export const kindOf = (type) => (type === 'output' ? 'text' : type === 'order' ? 'order' : 'choice');
+const TEXT = new Set(['output', 'fixcode', 'fillblank']);
+export const kindOf = (type) => (TEXT.has(type) ? 'text' : type === 'order' ? 'order' : 'choice');
 
 const isIndex = (value, size) => Number.isInteger(value) && value >= 0 && value < size;
 

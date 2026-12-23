@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const questionSchema = new mongoose.Schema(
   {
-    type: { type: String, enum: ['mcq', 'truefalse', 'output', 'fillline', 'fixbug', 'order'], required: true },
+    type: { type: String, enum: ['mcq', 'truefalse', 'output', 'fillline', 'fixbug', 'order', 'predict', 'fixcode', 'fillblank'], required: true },
     prompt: { type: String, required: true },
     code: { type: String, default: '' },
     options: { type: [String], default: [] },

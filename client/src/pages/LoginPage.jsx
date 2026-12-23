@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Captcha, { captchaEnabled } from '../components/Captcha.jsx';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 
@@ -13,6 +14,7 @@ export default function LoginPage({ initial = 'login' }) {
   const [form, setForm] = useState({ username: '', email: '', identifier: '', password: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [captcha, setCaptcha] = useState('');
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -24,7 +26,7 @@ export default function LoginPage({ initial = 'login' }) {
     setError('');
     try {
       if (mode === 'login') await login(form.identifier, form.password);
-      else await register(form.username, form.email, form.password);
+      else await register(form.username, form.email, form.password, captcha);
       navigate(next, { replace: true });
     } catch (err) {
       setError(err.message);
@@ -51,6 +53,7 @@ export default function LoginPage({ initial = 'login' }) {
           <>
             <input placeholder="Username" maxLength={20} autoComplete="username" value={form.username} onChange={set('username')} />
             <input placeholder="Email" type="email" autoComplete="email" value={form.email} onChange={set('email')} />
+            <Captcha onToken={setCaptcha} />
           </>
         )}
         {mode === 'login' && (
@@ -65,7 +68,9 @@ export default function LoginPage({ initial = 'login' }) {
         />
 
         {error && <p className="fail">{error}</p>}
-        <button disabled={busy}>{busy ? 'Please wait...' : mode === 'login' ? 'Log in' : 'Create account'}</button>
+        <button disabled={busy || (mode === 'register' && captchaEnabled && !captcha)}>
+            {busy ? 'Please wait...' : mode === 'login' ? 'Log in' : 'Create account'}
+        </button>
         <Link to="/">Continue browsing</Link>
       </form>
     </div>
