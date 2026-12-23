@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
-import { API_URL, getPlayerKey, socketAuth } from '../lib/api.js';
+import { SOCKET_URL, getPlayerKey, socketAuth } from '../lib/api.js';
 import { sounds } from '../lib/sound.js';
 
 export function useQuizSocket({ roomId, playerName, showToast }) {
@@ -15,7 +15,7 @@ export function useQuizSocket({ roomId, playerName, showToast }) {
   const counter = useRef(0);
 
   useEffect(() => {
-    const socket = io(API_URL, { auth: socketAuth });
+    const socket = io(SOCKET_URL, { auth: socketAuth });
     socketRef.current = socket;
 
     socket.on('connect', () => {

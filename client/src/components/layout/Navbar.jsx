@@ -73,6 +73,8 @@ export default function Navbar() {
               {drop && (
                 <div className="dropdown">
                   <Link to="/profile">Profile</Link>
+                  <Link to="/dashboard">Dashboard</Link>
+                  <Link to="/settings">Settings</Link>
                   <Link to="/activity">Activity</Link>
                   <button className="ghost" onClick={signOut}>
                     Log out

@@ -123,3 +123,4 @@ mark.blank { display: inline-block; min-width: 10ch; border-bottom: 3px solid va
 .q-dot.wrong { background: var(--fail); border-color: var(--fail); color: #fff; }
 .q-dot.none { background: var(--line); border-color: var(--line); color: var(--text); }
 .q-dot.on { outline: 3px solid var(--text); }
+.reveal-card p { white-space: pre-wrap; }

@@ -1,19 +1,12 @@
 import { useEffect, useState } from 'react';
 
-export const THEMES = [
-  ['neon', 'Neon'],
-  ['dark', 'Dark'],
-  ['midnight', 'Midnight'],
-  ['dusk', 'Dusk'],
-  ['light', 'Light']
-];
+export const THEMES = [['dark', 'Dark'], ['light', 'Light']];
 
 function savedTheme() {
   try {
-    const value = localStorage.getItem('theme');
-    return THEMES.some(([key]) => key === value) ? value : 'neon';
+    return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
   } catch {
-    return 'neon';
+    return 'dark';
   }
 }
 

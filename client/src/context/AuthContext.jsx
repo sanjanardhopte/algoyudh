@@ -51,8 +51,8 @@ export function AuthProvider({ children }) {
         apply(data);
         return data.user;
       },
-      async register(username, email, password) {
-        const data = await post('/api/auth/register', { username, email, password });
+      async register(username, email, password, captcha) {
+        const data = await post('/api/auth/register', { username, email, password, captcha });
         apply(data);
         return data.user;
       },

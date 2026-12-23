@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { io } from 'socket.io-client';
 import { useAuth } from '../../context/AuthContext.jsx';
-import { API_URL, socketAuth } from '../../lib/api.js';
+import { SOCKET_URL, socketAuth } from '../../lib/api.js';
 import { sounds } from '../../lib/sound.js';
 import Avatar from '../Avatar.jsx';
 
@@ -23,7 +23,7 @@ export default function FloatingChat() {
   selfRef.current = user?.id;
 
   useEffect(() => {
-    const socket = io(API_URL, { auth: socketAuth });
+    const socket = io(SOCKET_URL, { auth: socketAuth });
     socketRef.current = socket;
 
     socket.on('connect', () =>

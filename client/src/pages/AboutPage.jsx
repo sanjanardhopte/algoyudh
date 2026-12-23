@@ -27,13 +27,6 @@ export default function AboutPage() {
             The server decides identities, timers, scores and winners. Hidden test cases are never sent to players.
           </p>
         </div>
-        <div className="card">
-          <h3>Honest limitations</h3>
-          <p className="muted">
-            Code currently runs with process-level isolation, not yet in Docker. Do not host this publicly until the Docker
-            sandbox is switched on.
-          </p>
-        </div>
       </div>
     </>
   );

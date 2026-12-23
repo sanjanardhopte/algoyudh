@@ -1,11 +1,14 @@
-export const CATEGORIES = ['Python', 'Java', 'C++', 'JavaScript', 'DSA', 'SQL', 'DBMS', 'Algorithms', 'Programming Fundamentals'];
+export const CATEGORIES = ['Python', 'Java', 'C++', 'JavaScript', 'DSA', 'SQL', 'DBMS', 'Algorithms', 'Programming Fundamentals', 'Computer Networks'];
 export const TYPE_LABELS = {
   mcq: 'Multiple choice',
   truefalse: 'True / False',
   output: 'Predict the output',
   fillline: 'Fill the missing line',
   fixbug: 'Find and fix the error',
-  order: 'Arrange in order'
+  order: 'Arrange in order',
+  predict: 'Predict the output',
+  fixcode: 'Fix the code',
+  fillblank: 'Fill in the blank'
 };
 export const SHAPES = ['▲', '◆', '●', '■'];
 export const OVERALL = [10, 20, 30];

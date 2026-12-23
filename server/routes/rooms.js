@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { Router } from 'express';
-import { rateLimit } from 'express-rate-limit';
+import { rateLimit, ipKeyGenerator } from 'express-rate-limit';
 import Room from '../models/Room.js';
 import { MAX_PLAYERS, MAX_ROOMS } from '../config.js';
 import { requireAuth } from '../auth/middleware.js';
@@ -9,7 +9,11 @@ import { randomCode } from '../utils/code.js';
 import { createRoomSchema, roomOnlySchema } from '../validators.js';
 
 const router = Router();
-const createLimiter = rateLimit({ windowMs: 10 * 60 * 1000, limit: 20 });
+const createLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  limit: 20,
+  keyGenerator: (req) => req.user?.id ?? ipKeyGenerator(req.ip)
+});
 const codeLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20 });
 
 router.post('/', requireAuth, createLimiter, async (req, res) => {

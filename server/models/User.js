@@ -16,7 +16,8 @@ const userSchema = new mongoose.Schema(
       coding: { played: counter, wins: counter },
       quiz: { played: counter, wins: counter, points: counter, correct: counter, answered: counter }
     },
-    achievements: [new mongoose.Schema({ key: String, at: Date }, { _id: false })]
+    achievements: [new mongoose.Schema({ key: String, at: Date }, { _id: false })],
+    failedLogins: { type: Number, default: 0 }, lockedUntil: Date,
   },
   { timestamps: true }
 );

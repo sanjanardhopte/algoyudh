@@ -10,7 +10,7 @@ const PREFIX = 'algoyudh-';
 const TIME_LIMIT_S = 3;
 const COMPILE_LIMIT_S = 20;
 const WALL_SLACK_MS = 8000;
-const MAX_OUTPUT_BYTES = 64 * 1024;
+const MAX_OUTPUT_BYTES = 256 * 1024;
 const MAX_CONCURRENT = Number(process.env.DOCKER_CONCURRENCY) || 2;
 const MAX_QUEUE = 20;
 const UID = process.getuid?.() || 65534;
@@ -35,7 +35,7 @@ const SPECS = {
     image: 'eclipse-temurin:21-jdk',
     file: 'Main.java',
     compile: ['javac', '-J-Xmx256m', '-d', '/work', '/work/Main.java'],
-    run: ['java', '-Xmx96m', '-XX:+UseSerialGC', '-XX:-UsePerfData', '-cp', '/work', 'Main'],
+    run: ['java', '-Xmx160m', '-XX:+UseSerialGC', '-XX:-UsePerfData', '-cp', '/work', 'Main'],
     runMem: '256m',
     compileMem: '512m'
   }

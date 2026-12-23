@@ -15,6 +15,7 @@ import ProfilePage from './pages/ProfilePage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
 import QuizDashboard from './pages/quiz/QuizDashboard.jsx';
 import QuizRoomPage from './pages/quiz/QuizRoomPage.jsx';
+import { DashboardPage, AchievementsPage, JoinRoomPage, SettingsPage } from './pages/AccountPages.jsx';
 
 // old invite links (?room=... and ?quiz=...) keep working
 function Index() {
@@ -45,6 +46,10 @@ export default function App() {
             <Route path="about" element={<AboutPage />} />
             <Route path="activity" element={<RequireAuth><ActivityPage /></RequireAuth>} />
             <Route path="profile" element={<RequireAuth><ProfilePage /></RequireAuth>} />
+            <Route path="dashboard" element={<RequireAuth><DashboardPage /></RequireAuth>} />
+            <Route path="achievements" element={<RequireAuth><AchievementsPage /></RequireAuth>} />
+            <Route path="join" element={<RequireAuth><JoinRoomPage /></RequireAuth>} />
+            <Route path="settings" element={<RequireAuth><SettingsPage /></RequireAuth>} />
             <Route path="login" element={<LoginPage />} />
             <Route path="register" element={<LoginPage initial="register" />} />
             <Route path="*" element={<NotFound />} />
