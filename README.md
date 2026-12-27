@@ -5,7 +5,9 @@
 
 **Code. Quiz. Compete.** A real-time multiplayer platform where up to four players race on coding problems or battle through live quizzes. Submitted code runs inside isolated Docker containers.
 
-AlgoYudh is a portfolio project that runs locally. It is not deployed.
+**Live demo:** https://algoyudh.onrender.com
+
+Code execution is turned off in the live demo, so Run and Submit work only when you run the project locally with Docker. The demo runs on a free instance, so the first visit can take about a minute to load.
 
 ![Home page, dark theme](docs/screenshots/home-dark.png)
 
@@ -194,7 +196,7 @@ algoyudh/
 - Room chat inside quiz lobbies
 - Peak memory measurement in Docker mode (not measured today)
 - Code analysis and complexity figures are estimates from static checks
-- A separate judge service before any public hosting
+- Code execution in the live demo, which needs a separate judge service on a host with Docker
 
 ## License
 
