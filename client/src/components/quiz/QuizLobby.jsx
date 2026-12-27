@@ -7,7 +7,7 @@ export default function QuizLobby({ state, emit, onCopyLink, onCopyCode }) {
   const present = board.filter((r) => !r.left);
   const online = present.filter((r) => r.online);
   const canStart = online.length >= state.minPlayers && online.every((r) => r.id === state.hostId || r.ready);
-  const waiting = present.filter((r) => r.id !== state.hostId && !r.ready).map((r) => r.name);
+  const waiting = online.filter((r) => r.id !== state.hostId && !r.ready).map((r) => r.name);
   const hint = canStart
     ? ''
     : online.length < state.minPlayers
