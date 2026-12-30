@@ -13,7 +13,7 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@fontsource/geist-mono": "^5.3.1",
+    "@fontsource/geist-mono": "^6.0.1",
     "@fontsource/geist-sans": "^5.3.1",
     "@monaco-editor/react": "^4.7.0",
     "react": "^19.3.1",
